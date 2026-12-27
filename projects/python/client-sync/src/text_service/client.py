@@ -10,7 +10,6 @@ def valid_name(name: str) -> bool:
     return _NAME_RE.fullmatch(name) is not None
 
 
-
 import httpx
 
 
@@ -19,9 +18,10 @@ def read_multiline() -> str:
     try:
         while True:
             lines.append(input())
-    except EOFError:          # Ctrl+Z 触发，作为结束
+    except EOFError:  # Ctrl+Z 触发，作为结束
         pass
     return "\n".join(lines)
+
 
 def exchange(
     client: httpx.Client, method: str, path: str, token: str = "", body: object = None
@@ -75,7 +75,7 @@ def main() -> None:
                     if not valid_name(name):
                         print("Invalid file name.")
                         continue
-                    method ,path = "PUT", f"/texts/{name}"
+                    method, path = "PUT", f"/texts/{name}"
                 elif command == "get":
                     name = input("Enter name of the text file to download: ")
                     if not valid_name(name):
